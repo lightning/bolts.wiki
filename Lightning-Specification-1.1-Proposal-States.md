@@ -30,7 +30,7 @@
 * Document non-strict forwarding
 * Rendezvous routing proposal
     * BOLT11 letter 'v'.
-    * _option_rendevous_ (global)
+    * _option_rendezvous_ (global)
 * Protocol-level ACK/soft errors
 * DNS queries + global list
 * New scid format
@@ -129,7 +129,7 @@ The attendees edited a [Google Doc](https://docs.google.com/document/d/1ZgAfJsMs
     * Spontaneous payment as subset of OG AMP.
 * Document that scid is not binding, allow extra channel_updates in errors for “upselling”.
 * Rendez-vous routing (CJP, cdecker):
-    * New global "I understand rendevous" feature bit.
+    * New global "I understand rendezvous" feature bit.
     * Include the ephemeral key switch at the rendez-vous point: Only requires a global feature bit to signal ephkey switching support and the multi per-hop payloads to include the ephkey at that hop
     * Recommend nodes creating payments sometimes use this spontaneously.
     * DECISION: Ack pending analysis, needs new bolt11 field.
