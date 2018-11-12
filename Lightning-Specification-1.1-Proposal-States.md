@@ -95,7 +95,7 @@ The attendees edited a [Google Doc](https://docs.google.com/document/d/1ZgAfJsMs
 * Remove BIP69 reference, incorporate exact specification into BOLT#3.
 * Use CPFP and P2WSH(OP_TRUE) output
     * RBF is impossible for uncooperative close, and CPFP doesn't work with CSV delayed outputs, and guessing what future fees will be at commitment time is impossible.     
-    * sighash single+anyonecanpay on 2nd level txes to allow batching and fee increase [joost]
+    * sighash single+anyonecanpay on 2nd level txes to allow batching and fee increase
     * Long discussion: RBF rules and package size rules for bitcoind's mempool make avoiding the possibility of blocking with low-fee giant tx difficult.  But outputs should be spent-by-anyone to avoid UTXO bloat.
     * DECISION: Feerate 253 sat/kSipa. One 1000-satoshi "pushme" output for each to_local/remote (ie. iff they exist).  Script uses same pubkey as to_local/remote, OR 100-CSV delay (once in chain, turns into anyone can spend once they see the to_local/remote spend).
     * DECISION: commitment_tx fees are always paid by open_channel sender (initiator).
@@ -220,7 +220,7 @@ See https://lists.linuxfoundation.org/pipermail/lightning-dev/2018-October/00142
     * "Wumbology" is the study of wumbo and anything that is or of a wumbo nature
     * Applies iff both sides flag it. SHOULD be explicitly requested by user.  Defer?
 
-* Link-level payment splitting (roasbeef):
+* Link-level payment splitting:
     * an htlc came on an incoming chan, to the next hop i have 4 chans, neither of these chans themselves can carry the htlc, this would let me split the htlc at the link level and send 3 htlcs
     * Fee schedule: use one fee/timelock policy for all channels between two nodes? Simplifies routing/gossip, decreases failure rates (between multi-channel peers) since intermediaries can use local knowledge of channel balance to split payment
     * DECISION: proposal on list, bikeshed there.
@@ -243,7 +243,7 @@ See https://lists.linuxfoundation.org/pipermail/lightning-dev/2018-October/00142
     * DECISION: defer, needs proposal on list.
 
 * fee functions
-    * Should time lock also become a factor in the fee function? The sender tries to weigh in time lock during path finding, but for intermediaries there is no extra fee for long time locks. [joost]
+    * Should time lock also become a factor in the fee function? The sender tries to weigh in time lock during path finding, but for intermediaries there is no extra fee for long time locks.
     * DECISION: defer needs more research 
 
 * Standard format for LApps to get an invoice from LN wallet
