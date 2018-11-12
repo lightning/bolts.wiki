@@ -10,4 +10,15 @@ The concatenation of the two partial routes however is not trivial, given the cr
 
 # Proposed solution
 
-The proposed solution is to add a new feature that allows `RV` to switch out the ephemeral key that it is passing on to the next hop, instead of rotating it via the shared secret that depends on the prior ephemeral key.
+The proposed solution is to add a new feature that allows `RV` to switch out the ephemeral key that it is passing on to the next hop, instead of rotating it via the shared secret that depends on the prior ephemeral key. `RV` receives an onion packet that contains the new ephemeral key (*FIXME: Need to describe how the presence of the ephemeral key is signaled*), and when forwarding the onion packet it'll simply prepend that ephemeral key.
+
+## Signalling support
+
+Potential rendez-vous points signal their support for this feature by setting the `rendez_vous` global feature bit. Recipients may then select nodes that signal support for their own rendez-vous instances.
+
+## Using a rendez-vous point
+When attempting to perform a payment using a rendez-vous point, the recipient `R` selects a random, possibly well-connected, node `RV` that signalled support. It then generates a normal onion routing packet as described in [BOLT 04](04-onion-routing.md) from `RV` to `R`, using a randomly selected ephemeral key `ek_k`. `R` then serializes the onion packet as described in [Packet Structure](04-onion-routing.md#packet-structure) and passes it to the sender `S` (this discloses `ek_k` to `S`), along with the `node_id` of `RV`.
+
+The sender then selects a route from `S` to `RV` and a new random ephemeral key `ek_0` to be used when generating shared secrets along that route. `S` then takes the onion packet from `R` instead of the empty packet that is the starting point in [Packet Construction](04-onion-routing.md#packet-construction). The payload at `RV` MUST signal that the ephemeral key should be switched out and contain `ek_k`. The wrapping of the onion proceeds as normal.
+
+Notice that after switching out the ephemeral key `ek_k` at `RV` the onion packet corresponds exactly to the onion packet that `R` sent to `S` initially.
