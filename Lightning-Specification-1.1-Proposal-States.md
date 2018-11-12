@@ -121,6 +121,7 @@ The attendees edited a [Google Doc](https://docs.google.com/document/d/1ZgAfJsMs
     * Include the ephemeral key switch at the rendez-vous point: Only requires a global feature bit to signal ephkey switching support and the multi per-hop payloads to include the ephkey at that hop (cdecker)
     * Recommend nodes creating payments sometimes use this spontaneously.
     * DECISION: Ack pending analysis, needs new bolt11 field.
+    * [Design document](https://github.com/lightningnetwork/lightning-rfc/wiki/Rendez-vous-mechanism-on-top-of-Sphinx)
 
 * DNS seeds (cdecker)
     DECISION: needs proposal for filter by global feature bits / tor address?
