@@ -1,3 +1,5 @@
+**The proposal needs to be amended since the filler generation at `RV` is not known to `R` when generating the onion for the part from `RV` to `R`. This can be fixed by adding a one-way function to the ephemeral key instead**
+
 # Problem Statement
 
 We are currently using sphinx based onion routing to route a payment from one endpoint, the _sender_ `S`, to another endpoint, the _recipient_ `R`. This requires that the sender constructs the onion packet that contains the entire route of the payment, i.e., the sender has to compute the entire route and has to know who the recipient is.
@@ -12,7 +14,7 @@ The concatenation of the two partial routes however is not trivial, given the cr
 
 The proposed solution is to add a new feature that allows `RV` to switch out the ephemeral key that it is passing on to the next hop, instead of rotating it via the shared secret that depends on the prior ephemeral key. `RV` receives an onion packet that contains the new ephemeral key (*FIXME: Need to describe how the presence of the ephemeral key is signaled*), and when forwarding the onion packet it'll simply prepend that ephemeral key.
 
-## Signalling support
+## Signaling support
 
 Potential rendez-vous points signal their support for this feature by setting the `rendez_vous` global feature bit. Recipients may then select nodes that signal support for their own rendez-vous instances.
 
