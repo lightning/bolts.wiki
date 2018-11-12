@@ -1,33 +1,57 @@
 # Index of Accepted Proposals
 
 * to-remote to use static address
+    * _option_simplified_commitment_ (local)
 * Add symmetric CSV delay commitment outputs
+    * _option_simplified_commitment_ (local)
+* One "pushme" output for each of to_local/to_remote
+    * _option_simplified_commitment_ (local)
 * Add 2-byte error codes
+    * _option_error_codes_ (local)
 * Should ping before sending commitment signed
 * Define inline BIP69
 * Splicing w/ renegotiated channel params!
     * Splice out w/ upfront shutdown script
+    * _option_splice_ (local)
 * Wumbo bit for large channels
+    * _option_wumbo_ (local)
+    * Technically a local bit, but may want to filter by wumbo so make global?
 * Dual funded channels, maker advertisement
+    * _option_dual_fund_ (local)
+    * _option_will_fund_for_food_ (global)
 * RBF for funding txns, continue on ML
+    * _option_splice_ (local, see above)
 * 2p-ecdsa for private channel funding, global+local feature bits
+    * _option_2p_ecdsa_ (local)
 * Extra Onion Blob decoding
 * Base+OG AMP
+    * Needs BOLT11 option (node may not be public).
+    * BOLT11 letter '9', followed by feature bits (0 = base amp, 1 = OG amp?)
 * Document non-strict forwarding
 * Rendezvous routing proposal
+    * BOLT11 letter 'v'.
+    * _option_rendevous_ (global)
 * Protocol-level ACK/soft errors
 * DNS queries + global list
 * New scid format
 * INV gossip
+    * _option_inv_gossip_ (local)
 * Set-reconciliation gossip
+    * _option_fec_gossip_ (local)
 * Maximum CLTV of 2016
 * Chain hashes in Init message
 * Schnorr gossip messages
+    * _option_schnorr_gossip_ (local)
+    * Nodes generate & relay both, unless EVEN bit it set: then don't send old ones.
 * Separate port for gossip/ephemeral gossip pubkey
 * Channel range queries w/ timestamps
+    * _option_channel_range_timestamps_ (local)
 * Channel_announcement + channel_close w/ merkle proofs
+    * _option_tx_proofs_
 * Block header forwarding (in ping?)
+    * Uses odd message, not a new feature bit.
 * channel_update really_really_really_disable bit 2
+    * Does not need explicit feature.
 
 # Accepted Proposal List
 
