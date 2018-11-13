@@ -14,8 +14,8 @@
     * Splice out w/ upfront shutdown script
     * _option_splice_ (local)
 * Wumbo bit for large channels
-    * _option_wumbo_ (local)
-    * Technically a local bit, but may want to filter by wumbo so make global?
+    * _option_i_wumbo_you_wumbo_ (local) - I want to wumbo with *you*
+    * _option_wumborama_ (global) - I want to wumbo with everyone
 * Dual funded channels, maker advertisement
     * _option_dual_fund_ (local)
     * _option_will_fund_for_food_ (global)
@@ -30,7 +30,7 @@
 * Document non-strict forwarding
 * Rendezvous routing proposal
     * BOLT11 letter 'v'.
-    * _option_rendezvous_ (global)
+    * _option_switch_ephkey_ (global)
 * Protocol-level ACK/soft errors
 * DNS queries + global list
 * New scid format
