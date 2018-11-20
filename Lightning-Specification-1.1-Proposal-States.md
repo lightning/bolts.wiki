@@ -42,16 +42,20 @@
 * Chain hashes in Init message
 * Schnorr gossip messages
     * _option_schnorr_gossip_ (local)
-    * Nodes generate & relay both, unless EVEN bit it set: then don't send old ones.
+    * Nodes generate & relay both, unless EVEN bit is set: then don't send old ones.
 * Separate port for gossip/ephemeral gossip pubkey
 * Channel range queries w/ timestamps
     * _option_channel_range_timestamps_ (local)
 * Channel_announcement + channel_close w/ merkle proofs
-    * _option_tx_proofs_
+    * _option_offer_tx_proof_ (global)
+    * _option_want_tx_proof_ (local)
+        * Global option allows lite nodes to find nodes which offer.
 * Block header forwarding (in ping?)
     * Uses odd message, not a new feature bit.
 * channel_update really_really_really_disable bit 2
     * Does not need explicit feature.
+* Soft error support:
+    * _option_status_ (global)
 
 # Accepted Proposal List
 
