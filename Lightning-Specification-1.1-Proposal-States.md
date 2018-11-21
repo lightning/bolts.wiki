@@ -6,6 +6,7 @@
     * _option_simplified_commitment_ (local)
 * One "pushme" output for each of to_local/to_remote
     * _option_simplified_commitment_ (local)
+    * See https://github.com/lightningnetwork/lightning-rfc/pull/513
 * Add 2-byte error codes
     * _option_error_codes_ (local)
 * Should ping before sending commitment signed
