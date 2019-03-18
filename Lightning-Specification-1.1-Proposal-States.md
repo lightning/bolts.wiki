@@ -1,29 +1,29 @@
 # Index of Accepted Proposals
 
 * to-remote to use static address
-    * _option_simplified_commitment_ (local)
+    * _option_static_remotekey_ (peer feature: 38/39)
 * Add symmetric CSV delay commitment outputs
-    * _option_simplified_commitment_ (local)
+    * _option_static_remotekey)
 * One "pushme" output for each of to_local/to_remote
-    * _option_simplified_commitment_ (local)
+    * _option_simplified_commitment_ (peer feature: 8/9)
     * See https://github.com/lightningnetwork/lightning-rfc/pull/513
 * Add 2-byte error codes
-    * _option_error_codes_ (local)
+    * _option_error_codes_ (peer feature: 10/11)
 * Should ping before sending commitment signed
 * Define inline BIP69
 * Splicing w/ renegotiated channel params!
     * Splice out w/ upfront shutdown script
-    * _option_splice_ (local)
+    * _option_splice_ (peer feature: 12/13)
 * Wumbo bit for large channels
-    * _option_i_wumbo_you_wumbo_ (local) - I want to wumbo with *you*
-    * _option_wumborama_ (global) - I want to wumbo with everyone
+    * _option_i_wumbo_you_wumbo_ (peer feature: 14/15) - I want to wumbo with *you*
+    * _option_wumborama_ (channel feature: 16/17) - I want to wumbo with everyone
 * Dual funded channels, maker advertisement
-    * _option_dual_fund_ (local)
-    * _option_will_fund_for_food_ (global)
+    * _option_dual_fund_ (peer feature: 18/19)
+    * _option_will_fund_for_food_ (peer feature: 20/21)
 * RBF for funding txns, continue on ML
-    * _option_splice_ (local, see above)
-* 2p-ecdsa for private channel funding, global+local feature bits
-    * _option_2p_ecdsa_ (local)
+    * _option_splice_
+* 2p-ecdsa for private channel funding
+    * _option_2p_ecdsa_ (peer feature: 23/24)
 * Extra Onion Blob decoding
 * Base+OG AMP
     * Needs BOLT11 option (node may not be public).
@@ -31,32 +31,32 @@
 * Document non-strict forwarding
 * Rendezvous routing proposal
     * BOLT11 letter 'v'.
-    * _option_switch_ephkey_ (global)
+    * _option_switch_ephkey_ (channel feature: 36/37)
 * Protocol-level ACK/soft errors
 * DNS queries + global list
 * New scid format
 * INV gossip
-    * _option_inv_gossip_ (local)
+    * _option_inv_gossip_ (peer feature: 24/25)
 * Set-reconciliation gossip
-    * _option_fec_gossip_ (local)
+    * _option_fec_gossip_ (peer feature: 26/27)
 * Maximum CLTV of 2016
 * Chain hashes in Init message
 * Schnorr gossip messages
-    * _option_schnorr_gossip_ (local)
+    * _option_schnorr_gossip_ (peer feature: 28/29)
     * Nodes generate & relay both, unless EVEN bit is set: then don't send old ones.
 * Separate port for gossip/ephemeral gossip pubkey
 * Channel range queries w/ timestamps
-    * _option_channel_range_timestamps_ (local)
+    * _option_channel_range_timestamps_ (?)
 * Channel_announcement + channel_close w/ merkle proofs
-    * _option_offer_tx_proof_ (global)
-    * _option_want_tx_proof_ (local)
+    * _option_offer_tx_proof_ (peer feature: 30/31)
+    * _option_want_tx_proof_ (peer feature: 32/33)
         * Global option allows lite nodes to find nodes which offer.
 * Block header forwarding (in ping?)
     * Uses odd message, not a new feature bit.
 * channel_update really_really_really_disable bit 2
     * Does not need explicit feature.
 * Soft error support:
-    * _option_status_ (global)
+    * _option_status_ (?)
 
 # Accepted Proposal List
 
