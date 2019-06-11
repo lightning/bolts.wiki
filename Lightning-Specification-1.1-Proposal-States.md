@@ -177,6 +177,11 @@ See https://lists.linuxfoundation.org/pipermail/lightning-dev/2018-October/00142
 * RBF for funding transactions? (Conner)                        
   * Can add/remove new inputs (ie both sides double-spend at least one input)? Or only pull from existing inputs?
   * New message type.
+    * ZmnSCPxj: I believe unnecessary.  See: https://lists.linuxfoundation.org/pipermail/lightning-dev/2018-January/000905.html
+    * TLDR:
+      * We can already do RBF by simply performing multiple `open_channel`.
+      * Once one of the funding txns confirms deeply enough, `error` the other channels.
+      * C-Lightning does not support multiple `open_channel` protocols in parallel... yet.
 * Actually need maps for optional fields to work properly?
     * TLV? (type, length, value) 
     * Top-level keys should be unique
